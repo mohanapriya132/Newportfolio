@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohana Priya S — Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            accent: '#7d5be7',
+            navfrom: '#bf03bf',
+            navto: '#3d183d',
+            cardbg: '#111111',
+          },
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Poppins', sans-serif; }
+    body { background: #000; color: #fff; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #222a35; }
+    ::-webkit-scrollbar-thumb { background: #575c66; border-radius: 6px; }
+
+    /* Typewriter cursor */
+    .typewriter::after {
+      content: '|';
+      animation: blink 0.75s step-end infinite;
+      color: #7d5be7;
+      margin-left: 2px;
+    }
+    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0;} }
+
+    /* Navbar gradient */
+    .navbar-grad { background: linear-gradient(135deg, #bf03bf, #3d183d); }
+
+    /* Skill chip hover */
+    .skill-chip:hover { border-color: #7d5be7; transform: translateY(-2px); }
+
+    /* Fade up animation */
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(24px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.5s ease both; }
+
+    /* Section active nav highlight */
+    .nav-link:hover { color: #ddd; }
+
+    /* Contact inputs */
+    .contact-input {
+      width: 100%;
+      background: transparent;
+      border: 2px solid #fff;
+      color: #fff;
+      border-radius: 5px;
+      padding: 13px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .contact-input:focus { border-color: #7d5be7; }
+
+    /* Mobile menu */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: flex; }
+
+    /* Resume modal */
+    #resume-modal { display: none; }
+    #resume-modal.open { display: flex !important; }
+    @keyframes modalIn {
+      from { opacity:0; transform:scale(0.94) translateY(20px); }
+      to   { opacity:1; transform:scale(1) translateY(0); }
+    }
+
+    /* Gradient text */
+    .grad-text {
+      background: linear-gradient(135deg, #bf03bf, #7d5be7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+</head>
+<body class="bg-black text-white">
+
+<!-- ═══════════════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════════════ -->
+<nav class="navbar-grad sticky top-0 z-50 px-6 md:px-16 lg:px-48 py-4 flex justify-between items-center shadow-lg">
+  <div class="font-bold text-base text-white">Welcome My Portfolio</div>
+
+  <!-- Desktop links -->
+  <div class="hidden md:flex gap-6 text-sm text-white">
+    <a href="#about"        class="nav-link transition-colors">About</a>
+    <a href="#skills"       class="nav-link transition-colors">Skills</a>
+    <a href="#experience"   class="nav-link transition-colors">Experience</a>
+    <a href="#projects"     class="nav-link transition-colors">Projects</a>
+    <a href="#education"    class="nav-link transition-colors">Education</a>
+    <a href="#certificates" class="nav-link transition-colors">Certificates</a>
+  </div>
+
+  <div class="hidden md:flex">
+    <a href="https://github.com/mohanapriya132" target="_blank" rel="noreferrer"
+       class="text-accent border border-accent rounded-full px-4 py-1 text-sm hover:bg-accent hover:text-white transition-all">
+      Github
+    </a>
+  </div>
+
+  <!-- Hamburger -->
+  <button id="ham-btn" class="md:hidden text-white text-2xl focus:outline-none" onclick="toggleMenu()">☰</button>
+</nav>
+
+<!-- Mobile menu -->
+<div id="mobile-menu" class="flex-col bg-black/95 px-6 py-4 gap-4 text-sm border-b border-purple-900/30 z-40">
+  <a href="#about"        onclick="closeMenu()" class="block py-1">About</a>
+  <a href="#skills"       onclick="closeMenu()" class="block py-1">Skills</a>
+  <a href="#experience"   onclick="closeMenu()" class="block py-1">Experience</a>
+  <a href="#projects"     onclick="closeMenu()" class="block py-1">Projects</a>
+  <a href="#education"    onclick="closeMenu()" class="block py-1">Education</a>
+  <a href="#certificates" onclick="closeMenu()" class="block py-1">Certificates</a>
+  <a href="https://github.com/mohanapriya132" target="_blank"
+     class="text-accent border border-accent rounded-full px-4 py-1 w-fit">Github</a>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     ABOUT / HERO
+════════════════════════════════════════════════════════ -->
+<section id="about" class="flex flex-col-reverse md:flex-row justify-between items-center px-6 md:px-16 lg:px-48 py-16 gap-10">
+  <!-- Text -->
+  <div class="flex-1 fade-up">
+    <h1 class="text-3xl md:text-4xl font-bold mb-3">Hi, I am Mohana Priya S</h1>
+    <div class="flex items-center gap-2 mb-4">
+      <span class="text-2xl text-accent">I am a</span>
+      <span id="typewriter" class="text-2xl text-accent typewriter font-semibold"></span>
+    </div>
+    <p class="text-gray-300 leading-relaxed text-sm md:text-base max-w-xl mb-6">
+      Software Development Engineer – I with over 1+ year of professional experience in frontend and basic full-stack web development.
+      Hands-on experience in building responsive and user-friendly web applications using React.js, JavaScript, HTML, CSS, and Tailwind CSS.
+      Experienced in integrating REST APIs, fixing bugs, and improving UI functionality. Passionate about clean UI, reusable components, and continuous learning.
+    </p>
+    <button onclick="openResume()"
+       class="inline-block px-6 py-2 rounded-full text-white font-semibold text-sm transition-all hover:opacity-80 cursor-pointer border-0"
+       style="background: linear-gradient(135deg,#bf03bf,#3d183d)">
+      Check Resume
+    </button>
+  </div>
+
+  <!-- Photo -->
+  <div class="flex-shrink-0 fade-up" style="animation-delay:0.2s">
+    <div class="rounded-full p-1" style="background:linear-gradient(135deg,#bf03bf,#7d5be7); box-shadow:0 0 40px rgba(191,3,191,0.35)">
+      <img src="images/myphoto.jpg" alt="Mohana Priya"
+           class="w-52 h-52 md:w-64 md:h-64 rounded-full object-cover" />
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SKILLS
+════════════════════════════════════════════════════════ -->
+<section id="skills" class="px-6 md:px-16 lg:px-48 py-16">
+  <h2 class="text-3xl font-bold grad-text mb-2">Skills</h2>
+  <p class="text-gray-400 mb-10 text-sm">Here are some of my skills on which I have learnt</p>
+
+  <div class="flex flex-col md:flex-row gap-6">
+
+    <!-- Frontend -->
+    <div class="flex-1 bg-cardbg rounded-xl p-6 border border-gray-700 shadow-[0_3px_15px_rgba(74,69,107,0.5)]">
+      <h3 class="font-semibold text-white mb-5 text-base">Frontend</h3>
+      <div class="flex flex-wrap gap-3">
+        <div class="skill-chip flex items-center gap-2 border border-gray-600 rounded-full px-4 py-1.5 text-sm transition-all cursor-default">
+          <img src="images/icon1.webp" alt="HTML" class="w-5 h-5 object-contain" /><span>HTML</span>
+        </div>
+        <div class="skill-chip flex items-center gap-2 border border-gray-600 rounded-full px-4 py-1.5 text-sm transition-all cursor-default">
+          <img src="images/icon2.png" alt="CSS" class="w-5 h-5 object-contain" /><span>CSS</span>
+        </div>
+        <div class="skill-chip flex items-center gap-2 border border-gray-600 rounded-full px-4 py-1.5 text-sm transition-all cursor-default">
+          <img src="images/icon3.webp" alt="JavaScript" class="w-5 h-5 object-contain" /><span>JavaScript</span>
+        </div>
+        <div class="skill-chip flex items-center gap-2 border border-gray-600 rounded-full px-4 py-1.5 text-sm transition-all cursor-default">
+          <img src="images/icon4.png" alt="Tailwind CSS" class="w-5 h-5 object-contain" /><span>Tailwind CSS</span>
+        </div>
+        <div class="skill-chip flex items-center gap-2 border border-gray-600 rounded-full px-4 py-1.5 text-sm transition-all cursor-default">
+          <img src="images/icon5.webp" alt="React JS" class="w-5 h-5 object-contain" /><span>React JS</span>
+        </div>
+        <div class="skill-chip flex items-center gap-2 border border-gray-600 rounded-full px-4 py-1.5 text-sm transition-all cursor-default">
+          <img src="images/icon6.png" alt="Redux" class="w-5 h-5 object-contain" /><span>Redux</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Backend -->
+    <div class="flex-1 bg-cardbg rounded-xl p-6 border border-gray-700 shadow-[0_3px_15px_rgba(74,69,107,0.5)]">
+      <h3 class="font-semibold text-white mb-5 text-base">Backend</h3>
+      <div class="flex flex-wrap gap-3">
+        <div class="skill-chip flex items-center gap-2 border border-gray-600 rounded-full px-4 py-1.5 text-sm transition-all cursor-default">
+          <img src="images/icon7.png" alt="Node JS" class="w-5 h-5 object-contain" /><span>Node JS</span>
+        </div>
+        <div class="skill-chip flex items-center gap-2 border border-gray-600 rounded-full px-4 py-1.5 text-sm transition-all cursor-default">
+          <img src="images/icon8.png" alt="Express JS" class="w-5 h-5 object-contain" /><span>Express JS</span>
+        </div>
+        <div class="skill-chip flex items-center gap-2 border border-gray-600 rounded-full px-4 py-1.5 text-sm transition-all cursor-default">
+          <img src="images/icon9.webp" alt="MongoDB" class="w-5 h-5 object-contain" /><span>MongoDB</span>
+        </div>
+        <div class="skill-chip flex items-center gap-2 border border-gray-600 rounded-full px-4 py-1.5 text-sm transition-all cursor-default">
+          <img src="images/icon10.webp" alt="Firebase" class="w-5 h-5 object-contain" /><span>Firebase</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Others -->
+    <div class="flex-1 bg-cardbg rounded-xl p-6 border border-gray-700 shadow-[0_3px_15px_rgba(74,69,107,0.5)]">
+      <h3 class="font-semibold text-white mb-5 text-base">Others</h3>
+      <div class="flex flex-wrap gap-3">
+        <div class="skill-chip flex items-center gap-2 border border-gray-600 rounded-full px-4 py-1.5 text-sm transition-all cursor-default">
+          <img src="images/icon11.png" alt="Git" class="w-5 h-5 object-contain" /><span>Git</span>
+        </div>
+        <div class="skill-chip flex items-center gap-2 border border-gray-600 rounded-full px-4 py-1.5 text-sm transition-all cursor-default">
+          <img src="images/icon12.webp" alt="GitHub" class="w-5 h-5 object-contain" /><span>GitHub</span>
+        </div>
+        <div class="skill-chip flex items-center gap-2 border border-gray-600 rounded-full px-4 py-1.5 text-sm transition-all cursor-default">
+          <img src="images/icon13.png" alt="VS Code" class="w-5 h-5 object-contain" /><span>VS Code</span>
+        </div>
+        <div class="skill-chip flex items-center gap-2 border border-gray-600 rounded-full px-4 py-1.5 text-sm transition-all cursor-default">
+          <img src="images/icon14.webp" alt="Postman" class="w-5 h-5 object-contain" /><span>Postman</span>
+        </div>
+        <div class="skill-chip flex items-center gap-2 border border-gray-600 rounded-full px-4 py-1.5 text-sm transition-all cursor-default">
+          <img src="images/icon15.png" alt="Vercel" class="w-5 h-5 object-contain" /><span>Vercel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     EXPERIENCE
+════════════════════════════════════════════════════════ -->
+<section id="experience" class="px-6 md:px-16 lg:px-48 py-16">
+  <h2 class="text-3xl font-bold grad-text mb-2">Experience</h2>
+  <p class="text-gray-400 mb-10 text-sm">My professional journey as a Frontend Developer</p>
+
+  <div class="flex flex-col gap-6">
+    <!-- Job 1 -->
+    <div class="bg-cardbg border border-accent/30 rounded-xl p-6 hover:-translate-y-1 transition-transform">
+      <h3 class="font-bold text-lg mb-1">Software Development Engineer – I</h3>
+      <p class="text-accent text-sm font-semibold mb-1">Sapper Software Private Limited — Bangalore &nbsp;|&nbsp; <em class="text-gray-400 font-normal">June 2025 – Present</em></p>
+      <p class="text-gray-300 text-sm leading-relaxed mt-2">
+        Working as a Software Development Engineer – I with a strong focus on frontend development using React.js. Actively involved in building responsive and user-friendly web applications.
+      </p>
+      <p class="text-gray-400 text-sm mt-3 whitespace-pre-line leading-loose">
+• Developed and maintained reusable React components using Hooks (useState, useEffect).
+• Built responsive UI using HTML, CSS, JavaScript, and Tailwind CSS.
+• Integrated RESTful APIs and handled form submissions.
+• Fixed UI and functional bugs to improve application usability.
+• Used Git and GitHub for version control and team collaboration.
+      </p>
+    </div>
+
+    <!-- Job 2 -->
+    <div class="bg-cardbg border border-accent/30 rounded-xl p-6 hover:-translate-y-1 transition-transform">
+      <h3 class="font-bold text-lg mb-1">Frontend Developer (React.js)</h3>
+      <p class="text-accent text-sm font-semibold mb-1">Errormakesclever (EMC) — Chennai &nbsp;|&nbsp; <em class="text-gray-400 font-normal">April 2024 – June 2025</em></p>
+      <p class="text-gray-300 text-sm leading-relaxed mt-2">
+        Worked as a Frontend Developer specializing in React.js, focusing on creating clean, scalable, and responsive user interfaces.
+      </p>
+      <p class="text-gray-400 text-sm mt-3 whitespace-pre-line leading-loose">
+• Revamped UI screens to enhance user experience and usability.
+• Developed reusable and modular React components.
+• Integrated REST APIs for dynamic data rendering.
+• Applied responsive design principles across devices.
+• Used ES6+ JavaScript features for clean and maintainable code.
+• Assisted junior developers and collaborated with designers using Tailwind CSS.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PROJECTS
+════════════════════════════════════════════════════════ -->
+<section id="projects" class="px-6 md:px-16 lg:px-48 py-16">
+  <h2 class="text-3xl font-bold grad-text mb-2">Projects</h2>
+  <p class="text-gray-400 mb-10 text-sm">I have worked on a wide range of projects. From websites to web apps. Here are some of my projects.</p>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    <!-- Project 1 -->
+    <div class="bg-cardbg border border-gray-700 rounded-xl overflow-hidden hover:-translate-y-1 transition-transform">
+      <img src="images/img1.jpeg" alt="Udemy Clone" class="w-full h-44 object-cover" />
+      <div class="p-5">
+        <div class="flex flex-wrap gap-2 mb-3">
+          <span class="text-xs px-3 py-1 rounded-full bg-black border border-accent/50 text-accent">HTML</span>
+          <span class="text-xs px-3 py-1 rounded-full bg-black border border-accent/50 text-accent">CSS</span>
+        </div>
+        <p class="font-bold text-base mb-2">Udemy Clone</p>
+        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+          I developed a Udemy Clone that enables users to browse new Courses using React.js for the frontend. This project enhanced my development skills and experience in integrating APIs.
+        </p>
+        <div class="flex gap-3">
+          <a href="https://mohanapriya132.github.io/udemy/" target="_blank" rel="noreferrer"
+             class="px-4 py-1.5 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-80"
+             style="background:linear-gradient(135deg,#bf03bf,#3d183d)">Live</a>
+          <a href="https://github.com/mohanapriya132/udemy" target="_blank" rel="noreferrer"
+             class="px-4 py-1.5 rounded-full text-sm font-semibold border border-accent text-accent hover:bg-accent hover:text-white transition-all">Code</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="bg-cardbg border border-gray-700 rounded-xl overflow-hidden hover:-translate-y-1 transition-transform">
+      <img src="images/img2.jpeg" alt="Wemon-Accessories" class="w-full h-44 object-cover" />
+      <div class="p-5">
+        <div class="flex flex-wrap gap-2 mb-3">
+          <span class="text-xs px-3 py-1 rounded-full bg-black border border-accent/50 text-accent">HTML</span>
+          <span class="text-xs px-3 py-1 rounded-full bg-black border border-accent/50 text-accent">CSS</span>
+        </div>
+        <p class="font-bold text-base mb-2">Wemon-Accessories</p>
+        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+          I developed a Women-Accessories site using Html and Css for the frontend. This project enhanced my full-stack development skills and experience in integrating APIs.
+        </p>
+        <div class="flex gap-3">
+          <a href="https://mohanapriya132.github.io/Wemon-Accessories/" target="_blank" rel="noreferrer"
+             class="px-4 py-1.5 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-80"
+             style="background:linear-gradient(135deg,#bf03bf,#3d183d)">Live</a>
+          <a href="https://github.com/mohanapriya132" target="_blank" rel="noreferrer"
+             class="px-4 py-1.5 rounded-full text-sm font-semibold border border-accent text-accent hover:bg-accent hover:text-white transition-all">Code</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="bg-cardbg border border-gray-700 rounded-xl overflow-hidden hover:-translate-y-1 transition-transform">
+      <img src="images/img3.jpeg" alt="Greenden" class="w-full h-44 object-cover" />
+      <div class="p-5">
+        <div class="flex flex-wrap gap-2 mb-3">
+          <span class="text-xs px-3 py-1 rounded-full bg-black border border-accent/50 text-accent">HTML</span>
+          <span class="text-xs px-3 py-1 rounded-full bg-black border border-accent/50 text-accent">CSS</span>
+          <span class="text-xs px-3 py-1 rounded-full bg-black border border-accent/50 text-accent">JavaScript</span>
+        </div>
+        <p class="font-bold text-base mb-2">Greenden</p>
+        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+          I developed Greenden that enables users to discover new products using Html &amp; CSS for the frontend. This project enhanced my development skills.
+        </p>
+        <div class="flex gap-3">
+          <a href="https://mohanapriya132.github.io/demo/" target="_blank" rel="noreferrer"
+             class="px-4 py-1.5 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-80"
+             style="background:linear-gradient(135deg,#bf03bf,#3d183d)">Live</a>
+          <a href="https://github.com/mohanapriya132" target="_blank" rel="noreferrer"
+             class="px-4 py-1.5 rounded-full text-sm font-semibold border border-accent text-accent hover:bg-accent hover:text-white transition-all">Code</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     EDUCATION
+════════════════════════════════════════════════════════ -->
+<section id="education" class="px-6 md:px-16 lg:px-48 py-16">
+  <h2 class="text-3xl font-bold grad-text mb-2">Education</h2>
+  <p class="text-gray-400 mb-10 text-sm">My education has been a journey of self-discovery and growth</p>
+
+  <div class="flex flex-col gap-5">
+    <div class="bg-cardbg border border-gray-700 rounded-xl p-6 hover:border-accent/50 transition-colors">
+      <h3 class="font-bold text-base mb-1">Bishop Heber College</h3>
+      <p class="text-accent text-sm font-semibold">M.Sc Mathematics</p>
+      <p class="text-gray-500 text-xs mt-1">2017–2019</p>
+      <p class="text-gray-300 text-sm mt-1 font-medium">7.56 CGPA</p>
+      <p class="text-gray-400 text-sm mt-2">Solid foundation in analytical and logical thinking which shaped my approach to software development.</p>
+    </div>
+    <div class="bg-cardbg border border-gray-700 rounded-xl p-6 hover:border-accent/50 transition-colors">
+      <h3 class="font-bold text-base mb-1">KSR Arts and Science College</h3>
+      <p class="text-accent text-sm font-semibold">B.Sc Mathematics</p>
+      <p class="text-gray-500 text-xs mt-1">2014–2017</p>
+      <p class="text-gray-300 text-sm mt-1 font-medium">7.56 CGPA</p>
+      <p class="text-gray-400 text-sm mt-2">Developed a strong mathematical foundation and analytical skills.</p>
+    </div>
+    <div class="bg-cardbg border border-gray-700 rounded-xl p-6 hover:border-accent/50 transition-colors">
+      <h3 class="font-bold text-base mb-1">Vivekananda Hr Secondary School</h3>
+      <p class="text-accent text-sm font-semibold">Higher Secondary</p>
+      <p class="text-gray-500 text-xs mt-1">2013–2014</p>
+      <p class="text-gray-300 text-sm mt-1 font-medium">8.56 CGPA</p>
+      <p class="text-gray-400 text-sm mt-2">Excelled in Mathematics and Science subjects.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     CERTIFICATES
+════════════════════════════════════════════════════════ -->
+<section id="certificates" class="px-6 md:px-16 lg:px-48 py-16">
+  <h2 class="text-3xl font-bold grad-text mb-2">Certificates</h2>
+  <p class="text-gray-400 mb-10 text-sm">Certifications that highlight my technical skills and learning journey</p>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="bg-cardbg border border-accent/40 rounded-xl p-4 text-center hover:-translate-y-2 hover:shadow-[0_8px_25px_rgba(125,91,231,0.4)] transition-all">
+      <img src="images/cert1.png" alt="JavaScript Certification" class="w-full h-40 object-cover rounded-lg mb-3" />
+      <h4 class="font-semibold text-sm">JavaScript Certification</h4>
+      <span class="text-accent text-xs">Errormakesclever</span>
+    </div>
+    <div class="bg-cardbg border border-accent/40 rounded-xl p-4 text-center hover:-translate-y-2 hover:shadow-[0_8px_25px_rgba(125,91,231,0.4)] transition-all">
+      <img src="images/cert2.png" alt="MERN Stack Certification" class="w-full h-40 object-cover rounded-lg mb-3" />
+      <h4 class="font-semibold text-sm">MERN Stack Certification</h4>
+      <span class="text-accent text-xs">Errormakesclever</span>
+    </div>
+    <div class="bg-cardbg border border-accent/40 rounded-xl p-4 text-center hover:-translate-y-2 hover:shadow-[0_8px_25px_rgba(125,91,231,0.4)] transition-all">
+      <img src="images/cert3.png" alt="Full Stack Development" class="w-full h-40 object-cover rounded-lg mb-3" />
+      <h4 class="font-semibold text-sm">Full Stack Development</h4>
+      <span class="text-accent text-xs">Vetri IT Systems</span>
+    </div>
+    <!-- Placeholder for 4th cert if added later -->
+    <div class="bg-cardbg border border-dashed border-accent/20 rounded-xl p-4 text-center flex flex-col items-center justify-center min-h-[220px] opacity-40">
+      <div class="text-4xl mb-2">＋</div>
+      <p class="text-xs text-gray-500">Add more certificates</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     CONTACT
+════════════════════════════════════════════════════════ -->
+<section id="contact" class="px-6 md:px-16 lg:px-48 py-16">
+  <h2 class="text-3xl font-bold grad-text mb-2">Contact</h2>
+  <p class="text-gray-400 mb-10 text-sm">Feel Free to Reach out to me for any Questions or opportunities!</p>
+
+  <div class="max-w-lg mx-auto flex flex-col gap-4">
+    <h3 class="font-semibold text-base mb-2">Email Me</h3>
+    <input type="text" class="contact-input" placeholder="smohanapriya132@gmail.com" />
+    <input type="text" class="contact-input" placeholder="Your Name" />
+    <input type="text" class="contact-input" placeholder="Subject" />
+    <textarea class="contact-input" rows="5" placeholder="Message"></textarea>
+    <button onclick="handleSend()"
+      class="w-full py-3 text-white font-bold rounded-md text-lg transition-all hover:bg-red-600"
+      style="background:linear-gradient(135deg,purple,rgb(109,56,109))">
+      Send
+    </button>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════ -->
+<footer class="px-6 md:px-16 lg:px-48 py-10 border-t border-gray-800 mt-10 text-center">
+  <p class="text-accent font-bold text-base mb-3">Mohana Priya</p>
+  <div class="flex justify-center gap-5 text-sm text-gray-400 mb-4">
+    <a href="#about"        class="hover:text-accent transition-colors">About</a>
+    <a href="#skills"       class="hover:text-accent transition-colors">Skills</a>
+    <a href="#experience"   class="hover:text-accent transition-colors">Experience</a>
+    <a href="#projects"     class="hover:text-accent transition-colors">Projects</a>
+    <a href="#education"    class="hover:text-accent transition-colors">Education</a>
+    <a href="#certificates" class="hover:text-accent transition-colors">Certificates</a>
+  </div>
+  <div class="flex justify-center gap-5 text-2xl">
+    <a href="mailto:smohanapriya132@gmail.com" class="hover:text-accent transition-colors">✉️</a>
+    <a href="https://www.linkedin.com/public-profile/settings?trk=d_flagship3_profile_self_view_public_profile"
+       target="_blank" rel="noreferrer" class="hover:text-accent transition-colors">💼</a>
+    <a href="#" class="hover:text-accent transition-colors">📸</a>
+    <a href="https://github.com/mohanapriya132" target="_blank" rel="noreferrer" class="hover:text-accent transition-colors">🐙</a>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════════════ -->
+<!-- ═══════════════════════════════════════════════════════
+     RESUME MODAL
+════════════════════════════════════════════════════════ -->
+<div id="resume-modal"
+  onclick="handleModalClick(event)"
+  style="display:none; position:fixed; inset:0; z-index:1000;
+         background:rgba(0,0,0,0.85); backdrop-filter:blur(6px);
+         align-items:center; justify-content:center; padding:16px;">
+
+  <div id="resume-box"
+    style="position:relative; width:100%; max-width:860px; height:90vh;
+              background:#111; border-radius:16px; overflow:hidden;
+              border:1px solid rgba(125,91,231,0.35);
+              box-shadow:0 0 60px rgba(125,91,231,0.25);
+              animation:modalIn 0.3s ease both;">
+
+    <!-- Header bar -->
+    <div style="display:flex; justify-content:space-between; align-items:center;
+                padding:14px 20px; background:linear-gradient(135deg,#bf03bf,#3d183d);">
+      <span style="font-weight:700; font-size:0.95rem; color:#fff; letter-spacing:0.02em;">
+        📄 Mohana Priya S — Resume
+      </span>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a href="resume.pdf" download="Mohana_Priya_Resume.pdf"
+           style="font-size:0.8rem; color:rgba(255,255,255,0.85); border:1px solid rgba(255,255,255,0.4);
+                  border-radius:20px; padding:4px 14px; text-decoration:none; background:transparent;"
+           onmouseover="this.style.background='rgba(255,255,255,0.15)'"
+           onmouseout="this.style.background='transparent'">
+          ⬇ Download
+        </a>
+        <button onclick="closeResume()"
+          title="Close"
+          style="width:34px; height:34px; border-radius:50%; border:2px solid rgba(255,255,255,0.5);
+                 background:rgba(255,255,255,0.12); color:#fff; font-size:1rem;
+                 cursor:pointer; display:flex; align-items:center; justify-content:center;
+                 font-weight:800; line-height:1; transition:all 0.2s;"
+          onmouseover="this.style.background='rgba(220,50,50,0.8)'; this.style.borderColor='rgba(220,50,50,0.8)'"
+          onmouseout="this.style.background='rgba(255,255,255,0.12)'; this.style.borderColor='rgba(255,255,255,0.5)'">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- PDF viewer -->
+    <iframe src="resume.pdf"
+      style="width:100%; height:calc(100% - 58px); border:none; display:block; background:#fff;">
+    </iframe>
+  </div>
+</div>
+
+<script>
+  // ── Resume modal ──────────────────────────────────────
+  function openResume() {
+    const modal = document.getElementById('resume-modal');
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeResume() {
+    const modal = document.getElementById('resume-modal');
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  // Click outside the box to close
+  function handleModalClick(e) {
+    if (e.target.id === 'resume-modal') closeResume();
+  }
+  // Press Escape to close
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeResume();
+  });
+
+  // ── Mobile menu ───────────────────────────────────────
+  function toggleMenu() {
+    const menu = document.getElementById('mobile-menu');
+    menu.classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobile-menu').classList.remove('open');
+  }
+
+  // ── Typewriter ────────────────────────────────────────
+  const roles = ['Software Developer.', 'Frontend Developer.'];
+  let roleIdx = 0, charIdx = 0, deleting = false;
+  const tw = document.getElementById('typewriter');
+
+  function typeLoop() {
+    const current = roles[roleIdx % roles.length];
+    const speed = deleting ? 60 : 120;
+
+    if (!deleting) {
+      tw.textContent = current.substring(0, charIdx + 1);
+      charIdx++;
+      if (charIdx === current.length) {
+        setTimeout(() => { deleting = true; typeLoop(); }, 1800);
+        return;
+      }
+    } else {
+      tw.textContent = current.substring(0, charIdx - 1);
+      charIdx--;
+      if (charIdx === 0) {
+        deleting = false;
+        roleIdx++;
+      }
+    }
+    setTimeout(typeLoop, speed);
+  }
+  typeLoop();
+
+  // ── Contact send ──────────────────────────────────────
+  function handleSend() {
+    alert('Message sent! Thank you for reaching out 🎉');
+  }
+
+  // ── Scroll fade-in for sections ───────────────────────
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('section').forEach(sec => {
+    sec.style.opacity = '0';
+    sec.style.transform = 'translateY(20px)';
+    sec.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+    observer.observe(sec);
+  });
+</script>
+
+</body>
+</html>
